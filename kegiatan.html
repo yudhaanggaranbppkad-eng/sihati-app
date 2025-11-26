@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Kegiatan - SiHATI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-blue-600 to-blue-800 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold">SiHATI</h1>
+                    <p class="text-blue-100 text-sm">Form Kegiatan</p>
+                </div>
+                <a href="index.html" class="text-white hover:text-blue-100 transition-colors">
+                    <i class="fas fa-arrow-left mr-2"></i>Kembali
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8 max-w-5xl">
+        <!-- Form Header -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h2 id="formTitle" class="text-2xl font-bold text-gray-900 mb-2">Tambah Kegiatan Baru</h2>
+            <p class="text-gray-600">Isi informasi kegiatan dan daftar anggota penerima honor</p>
+        </div>
+
+        <!-- Form -->
+        <form id="kegiatanForm" class="space-y-6">
+            <!-- Informasi Kegiatan -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                    <i class="fas fa-info-circle text-blue-600 mr-2"></i>
+                    Informasi Kegiatan
+                </h3>
+                
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Nama Kegiatan *</label>
+                        <input type="text" id="namaKegiatan" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Contoh: Rapat Koordinasi Triwulan I">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Bulan *</label>
+                        <select id="bulan" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option value="">Pilih Bulan</option>
+                            <option value="1">Januari</option>
+                            <option value="2">Februari</option>
+                            <option value="3">Maret</option>
+                            <option value="4">April</option>
+                            <option value="5">Mei</option>
+                            <option value="6">Juni</option>
+                            <option value="7">Juli</option>
+                            <option value="8">Agustus</option>
+                            <option value="9">September</option>
+                            <option value="10">Oktober</option>
+                            <option value="11">November</option>
+                            <option value="12">Desember</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Tahun *</label>
+                        <input type="number" id="tahun" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="2025">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Tempat</label>
+                        <input type="text" id="tempat" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Contoh: Aula Kantor">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Tanggal Pelaksanaan</label>
+                        <input type="date" id="tglPelaksanaan" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daftar Anggota -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-bold text-gray-900 flex items-center">
+                        <i class="fas fa-users text-blue-600 mr-2"></i>
+                        Daftar Anggota Penerima Honor
+                    </h3>
+                    <button type="button" onclick="addAnggota()" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg font-medium transition-colors">
+                        <i class="fas fa-plus mr-2"></i>Tambah Anggota
+                    </button>
+                </div>
+
+                <div id="anggotaList" class="space-y-4">
+                    <!-- Anggota items will be inserted here -->
+                </div>
+
+                <div id="anggotaEmpty" class="text-center py-8 text-gray-400">
+                    <i class="fas fa-user-plus text-4xl mb-2"></i>
+                    <p>Belum ada anggota. Klik "Tambah Anggota" untuk menambah.</p>
+                </div>
+            </div>
+
+            <!-- Submit Buttons -->
+            <div class="flex gap-4">
+                <a href="index.html" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 px-6 py-3 rounded-lg text-center font-medium transition-colors">
+                    Batal
+                </a>
+                <button type="submit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                    <i class="fas fa-save mr-2"></i><span id="submitText">Simpan Kegiatan</span>
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed top-4 right-4 bg-white rounded-lg shadow-lg p-4 max-w-sm z-50 border-l-4">
+        <div class="flex items-start">
+            <div id="toastIcon" class="mr-3 mt-1"></div>
+            <div>
+                <p id="toastMessage" class="text-sm font-medium"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-6 text-center">
+            <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mb-4"></div>
+            <p class="text-gray-700 font-medium">Menyimpan data...</p>
+        </div>
+    </div>
+
+    <script src="assets/config.js"></script>
+    <script src="assets/api.js"></script>
+    <script src="assets/ui.js"></script>
+    <script>
+        let anggotaCounter = 0;
+        let isEditMode = false;
+        let currentKegiatanId = null;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Check if edit mode
+            const urlParams = new URLSearchParams(window.location.search);
+            const kegiatanId = urlParams.get('id');
+
+            if (kegiatanId) {
+                isEditMode = true;
+                currentKegiatanId = kegiatanId;
+                document.getElementById('formTitle').textContent = 'Edit Kegiatan';
+                document.getElementById('submitText').textContent = 'Update Kegiatan';
+                await loadKegiatanDetail(kegiatanId);
+            } else {
+                // Set defaults for new kegiatan
+                const now = new Date();
+                document.getElementById('bulan').value = now.getMonth() + 1;
+                document.getElementById('tahun').value = now.getFullYear();
+                document.getElementById('tglPelaksanaan').value = formatDateInput(now);
+                addAnggota(); // Add first anggota
+            }
+
+            // Form submit
+            document.getElementById('kegiatanForm').addEventListener('submit', handleSubmit);
+        });
+
+        async function loadKegiatanDetail(kegiatanId) {
+            try {
+                const result = await apiCall('getKegiatanDetail', { kegiatanId });
+
+                if (result.ok) {
+                    const { kegiatan, anggota } = result.data;
+
+                    // Fill form
+                    document.getElementById('namaKegiatan').value = kegiatan.namaKegiatan;
+                    document.getElementById('bulan').value = kegiatan.bulan;
+                    document.getElementById('tahun').value = kegiatan.tahun;
+                    document.getElementById('tempat').value = kegiatan.tempat || '';
+                    document.getElementById('tglPelaksanaan').value = kegiatan.tglPelaksanaan || '';
+
+                    // Load anggota
+                    anggota.forEach(ang => {
+                        addAnggota(ang);
+                    });
+                } else {
+                    showToast('Gagal memuat detail: ' + result.message, 'error');
+                    setTimeout(() => window.location.href = 'index.html', 2000);
+                }
+            } catch (err) {
+                showToast('Error: ' + err.message, 'error');
+            }
+        }
+
+        function addAnggota(data = null) {
+            anggotaCounter++;
+            const id = 'anggota-' + anggotaCounter;
+
+            const container = document.getElementById('anggotaList');
+            document.getElementById('anggotaEmpty').classList.add('hidden');
+
+            const div = document.createElement('div');
+            div.id = id;
+            div.className = 'border border-gray-300 rounded-lg p-4 bg-gray-50';
+            div.innerHTML = `
+                <div class="flex justify-between items-center mb-3">
+                    <h4 class="font-semibold text-gray-900">Anggota #${anggotaCounter}</h4>
+                    <button type="button" onclick="removeAnggota('${id}')" class="text-red-600 hover:text-red-800 transition-colors">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+                <div class="grid md:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">NIP *</label>
+                        <input type="text" name="nip[]" required value="${data?.nip || ''}" class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Nama *</label>
+                        <input type="text" name="nama[]" required value="${data?.nama || ''}" class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Eselon *</label>
+                        <select name="eselon[]" required class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option value="">Pilih</option>
+                            <option value="0" ${data?.eselon == '0' ? 'selected' : ''}>Eselon 0 (Tidak dibatasi)</option>
+                            <option value="2" ${data?.eselon == '2' ? 'selected' : ''}>Eselon II (Max 2x/bulan)</option>
+                            <option value="3" ${data?.eselon == '3' ? 'selected' : ''}>Eselon III (Max 3x/bulan)</option>
+                            <option value="4" ${data?.eselon == '4' ? 'selected' : ''}>Eselon IV (Max 5x/bulan)</option>
+                            <option value="-" ${data?.eselon == '-' ? 'selected' : ''}>Pelaksana (Max 5x/bulan)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Golongan *</label>
+                        <select name="golongan[]" required class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option value="">Pilih</option>
+                            <option value="PNS" ${data?.golongan === 'PNS' || data?.golongan === 'ASN' ? 'selected' : ''}>PNS</option>
+                            <option value="PPPK" ${data?.golongan === 'PPPK' ? 'selected' : ''}>PPPK</option>
+                            <option value="Honorer" ${data?.golongan === 'Honorer' ? 'selected' : ''}>Honorer</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Jabatan</label>
+                        <input type="text" name="jabatan[]" value="${data?.jabatan || ''}" class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Nominal Honor *</label>
+                        <input type="number" name="nominal[]" required value="${data?.nominal || ''}" min="0" class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                </div>
+            `;
+
+            container.appendChild(div);
+        }
+
+        function removeAnggota(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.remove();
+            }
+
+            // Check if empty
+            const container = document.getElementById('anggotaList');
+            if (container.children.length === 0) {
+                document.getElementById('anggotaEmpty').classList.remove('hidden');
+            }
+        }
+
+        async function handleSubmit(e) {
+            e.preventDefault();
+
+            const formData = new FormData(e.target);
+            
+            // Collect anggota
+            const nips = formData.getAll('nip[]');
+            const namas = formData.getAll('nama[]');
+            const eselons = formData.getAll('eselon[]');
+            const golongans = formData.getAll('golongan[]');
+            const jabatans = formData.getAll('jabatan[]');
+            const nominals = formData.getAll('nominal[]');
+
+            if (nips.length === 0) {
+                showToast('Minimal harus ada 1 anggota', 'error');
+                return;
+            }
+
+            const anggota = nips.map((nip, i) => ({
+                nip: nip.trim(),
+                nama: namas[i].trim(),
+                eselon: eselons[i],
+                golongan: golongans[i],
+                jabatan: jabatans[i].trim(),
+                nominal: parseFloat(nominals[i])
+            }));
+
+            const payload = {
+                namaKegiatan: document.getElementById('namaKegiatan').value.trim(),
+                bulan: parseInt(document.getElementById('bulan').value),
+                tahun: parseInt(document.getElementById('tahun').value),
+                tempat: document.getElementById('tempat').value.trim(),
+                tglPelaksanaan: document.getElementById('tglPelaksanaan').value,
+                anggota: anggota,
+                createdBy: 'USER' // TODO: get from session
+            };
+
+            // Show loading
+            document.getElementById('loadingOverlay').classList.remove('hidden');
+
+            try {
+                let result;
+                if (isEditMode) {
+                    payload.kegiatanId = currentKegiatanId;
+                    payload.updatedBy = 'USER';
+                    result = await apiCall('updateKegiatan', {}, {
+                        action: 'updateKegiatan',
+                        payload: payload
+                    });
+                } else {
+                    result = await apiCall('createKegiatan', {}, {
+                        action: 'createKegiatan',
+                        payload: payload
+                    });
+                }
+
+                if (result.ok) {
+                    showToast(isEditMode ? 'Kegiatan berhasil diupdate' : 'Kegiatan berhasil dibuat', 'success');
+                    setTimeout(() => window.location.href = 'index.html', 1500);
+                } else {
+                    if (result.errorCode === 'LIMIT_EXCEEDED') {
+                        let errorMsg = result.message + '\n\nDetail:\n';
+                        result.details.forEach(err => {
+                            errorMsg += `- ${err.nama} (${err.nip}): ${err.message}\n`;
+                        });
+                        showToast(errorMsg, 'error', 10000);
+                    } else {
+                        showToast('Gagal menyimpan: ' + result.message, 'error');
+                    }
+                }
+            } catch (err) {
+                showToast('Error: ' + err.message, 'error');
+            } finally {
+                document.getElementById('loadingOverlay').classList.add('hidden');
+            }
+        }
+
+        function formatDateInput(date) {
+            return date.toISOString().split('T')[0];
+        }
+    </script>
+</body>
+</html>
